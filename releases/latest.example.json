@@ -1,0 +1,8 @@
+{
+  "version": "1.0.1",
+  "fileName": "Leo-AI-1.0.1.apk",
+  "apkUrl": "https://downloads.example.com/leo/Leo-AI-1.0.1.apk",
+  "sha256": "REPLACE_WITH_64_CHARACTER_SHA256_HEX",
+  "minVersion": "1.0.0",
+  "notes": "Example release notes. Replace this file with details for your actual signed release."
+}

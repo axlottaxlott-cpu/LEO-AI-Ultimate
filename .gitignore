@@ -1,0 +1,13 @@
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+release.keystore
+
+__pycache__/
+*.pyc
+

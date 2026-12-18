@@ -1,0 +1,13 @@
+# v1.8.1
+- The on-phone brain now runs in a Web Worker (leo-worker.js) so the screen stays responsive while Leo thinks. Falls back to the old way if workers fail.
+- Leo's engine files are no longer fetched when you open Model library / Storage; there is a Check button instead. Nothing heavy loads until you send a message.
+- The brain is released from memory after 1 minute in the background.
+- Service worker no longer re-downloads the multi-MB engine from the CDN on every launch.
+- Fixed Listen / read aloud: chat replies, Translate "Hear it", the Listen tab and the chat mic button now use Android's own speech engines in the app (the WebView has none). Native read-aloud has no Pause; Stop works.
+- Build scripts now run scripts/patch-manifest.js so Android allows the microphone and speech services (needed on Android 11+).
+- Updater: checks your feed about once a day (only if a feed is set), shows an "Update" banner, verifies the APK checksum, then opens it for Android to install. Set LEO_DEFAULT_FEED in www/index.html once so every install uses your feed.
+- AI upgrade: answers can be up to 800 tokens on-phone (was 380, which cut replies mid-sentence); repetition control and top-p added; if a reply is still cut off Leo says so and "continue" carries on.
+- Long chats no longer overflow the on-phone 4096-token window; oldest turns are dropped first and Leo's instructions are always kept.
+- Two more on-phone brains added (Llama 3.2 1B and 3B); existing installs get them added once to the Model library.
+- New interface (leo-theme.css + leo-ui.js): one responsive design for phone and laptop. Laptop: left sidebar with New chat, modes, searchable chat history, Brain, Hub/Tools/Teach/Style/Updates, theme switch. Phone: compact header, segmented modes, pill composer. Gemini-style greeting and suggestion cards, Claude/ChatGPT-style open replies with an avatar, Perplexity-style numbered source cards for links in answers, Copy button, Light (warm), Dark and Auto themes.
+- Training kit: TRAIN_LEO_WINDOWS.bat, training/build_dataset.py (about 90 Leo conversations + the app's 44 knowledge notes), merge_export.py.

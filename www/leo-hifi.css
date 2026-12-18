@@ -1,0 +1,38 @@
+/* Leo AI Ultimate v2.0 — High-Fidelity Glassmorphic Theme */
+:root {
+  --leo-bg-deep: #060913;
+  --leo-bg-panel: rgba(14, 21, 38, 0.72);
+  --leo-border-glow: rgba(110, 168, 254, 0.22);
+  --leo-accent: #60a5fa;
+  --leo-accent-2: #a78bfa;
+  --leo-text-main: #f1f5f9;
+  --leo-text-muted: #94a3b8;
+  --leo-radius: 16px;
+}
+
+body {
+  background: radial-gradient(circle at 15% 15%, rgba(96, 165, 250, 0.12), transparent 40%),
+              radial-gradient(circle at 85% 80%, rgba(167, 139, 250, 0.10), transparent 45%),
+              var(--leo-bg-deep) !important;
+  color: var(--leo-text-main) !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.leo-card, .leo-panel, [class*="panel"], [class*="modal"] {
+  background: var(--leo-bg-panel);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--leo-border-glow);
+  border-radius: var(--leo-radius);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+button, .leo-btn {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover, .leo-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(96, 165, 250, 0.25);
+}

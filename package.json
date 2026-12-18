@@ -1,0 +1,37 @@
+{
+  "name": "leo-ai",
+  "version": "1.8.1",
+  "private": true,
+  "scripts": {
+    "serve": "npx http-server www -p 8080",
+    "build:native": "esbuild native/native-entry.js --bundle --format=iife --target=es2020 --outfile=www/native.bundle.js",
+    "android:add": "cap add android",
+    "android:sync": "npm run build:native && cap sync android",
+    "android:open": "cap open android",
+    "android:build": "npm run build:native && cap sync android && cd android && gradlew assembleDebug",
+    "android:release": "npm run build:native && cap sync android && cd android && gradlew bundleRelease",
+    "test:core": "node --check www/ai/leo-core.js && node --check www/leo-extras.js && node --check www/leo-voice.js && node --check www/leo-games.js && node --check www/leo-studio.js && node --check www/leo-agent.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor-community/speech-recognition": "^6.0.1",
+    "@capacitor-community/text-to-speech": "^4.1.1",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/share": "^6.0.0",
+    "@capacitor/geolocation": "^6.0.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/browser": "^6.0.0",
+    "@capacitor/device": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/keyboard": "^6.0.0",
+    "@capacitor/network": "^6.0.0",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
