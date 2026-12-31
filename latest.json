@@ -2,7 +2,7 @@
   "version": "2.1",
   "fileName": "LEO-AI-Ultimate.apk",
   "apkUrl": "https://github.com/axlottaxlott-cpu/LEO-AI-Ultimate/releases/download/latest/LEO-AI-Ultimate.apk",
-  "sha256": "d86ed86a50edb2f5c505d415eb605df083d11316e08de9f2e18c7ea987587270",
+  "sha256": "04623f28b1a523f30386f6a4095ac49f1ff35bec0f388e002135864d5279aa6f",
   "minVersion": "1.0.0",
   "notes": "Phone-first startup; laptop AI loads only when a heavy task is requested."
 }
