@@ -2,39 +2,38 @@
 
 This package adds a backend gateway and a custom-model training starter to the existing Leo AI app.
 
-## 1. Run the gateway locally
+## 1. Run the gateway on your laptop
 
-Install Ollama on your computer and download a model, for example:
+Install Ollama and download a model, for example:
 
 ```bash
 ollama pull qwen2.5:3b
 ```
 
-Then:
+In `backend/.env`, set `LEO_API_KEY` to a long random value. Do not share or commit this key. Then run `backend/run_windows.bat`. The launcher installs the Python requirements if needed, checks that a key is configured, and listens only on `127.0.0.1:8000`.
+
+The laptop performs the Ollama inference. Keep Ollama and the gateway bound to the laptop; the phone connects through HTTPS as described below.
+
+## 2. Give the phone a trusted HTTPS address
+
+Leo's custom model form requires an HTTPS URL. A plain `http://192.168...` address will not work.
+
+For a temporary test, install Cloudflare Tunnel (`cloudflared`) on the laptop. Keep the Leo gateway running, open another terminal, and run:
 
 ```bash
-cd backend
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env   # Windows; edit values before deployment
-# macOS/Linux: cp .env.example .env
-uvicorn app:app --host 0.0.0.0 --port 8000
+cloudflared tunnel --url http://127.0.0.1:8000
 ```
 
-For a phone to reach the computer, set `OLLAMA_BASE_URL` to the Ollama host as seen by the gateway, and configure the gateway's reachable HTTPS address in Leo's custom model entry. Do not expose Ollama or the gateway directly to the public internet.
+The command prints a temporary `https://...` address. Keep that terminal running while using Leo; the address changes when the tunnel restarts. This makes the gateway reachable through a public HTTPS hostname, so the gateway key is required. Do not share the URL or key. For a permanent setup, use a managed HTTPS reverse proxy/tunnel with access controls.
 
-## 2. Connect Leo
+In Leo open **Teach → Model library → Add a model → My own address** and enter:
 
-In Leo open **Teach → Model library → Add a model → My own address**. Enter:
+- Name: `Leo Laptop`
+- Model: `leo-mini`
+- Address: `https://THE-TUNNEL-HOST/v1/chat/completions`
+- API key: the exact `LEO_API_KEY` value from `backend/.env`
 
-- Name: `Leo Local Gateway`
-- Model: `leo-local`
-- Address: `https://YOUR-PRIVATE-GATEWAY/v1/chat/completions`
-- API key: your gateway bearer key
-
-The current UI's custom endpoint requires HTTPS. For local development use a trusted HTTPS tunnel or reverse proxy; do not weaken the production client to accept arbitrary cleartext endpoints. To use cloud, add a second entry with model `leo-cloud`; configure the cloud provider key only on the gateway.
+Choose another supported alias (`leo-nano`, `leo-pro`, or `leo-ultra`) if configured for your laptop. The aliases route to configured models; they do not include new model weights. To use a cloud model, configure its provider key only in the gateway's `.env`.
 
 ## 3. Offline on the phone
 
@@ -48,6 +47,6 @@ See `training/README.md`. The included sample dataset is only a format demonstra
 
 The source app is still a Capacitor web app. This upgrade adds a runnable backend and training starter; it does not include trained model weights, provider credentials, a deployed server, or a compiled/tested APK. The backend, training script and Android app must be integrated and tested in the target deployment before public release.
 
-## 5. Leo's ChatGPT-like model tiers
+## 5. Leo's model tiers
 
-See `docs/LEO_MODEL_TIERS.md` for the Nano / Mini / Pro / Ultra plan, hardware guidance, security notes and true on-device offline requirements. The gateway now exposes `GET /v1/capabilities` and supports the aliases `leo-nano`, `leo-mini`, `leo-pro`, and `leo-ultra`. Configure tier-specific local model tags and cloud credentials in the backend `.env` file. These are routing aliases; no foundation model weights are bundled or claimed to be trained.
+See `docs/LEO_MODEL_TIERS.md` for the Nano / Mini / Pro / Ultra plan, hardware guidance, security notes and true on-device offline requirements. The gateway exposes `GET /v1/capabilities` and supports aliases `leo-nano`, `leo-mini`, `leo-pro`, and `leo-ultra`. Configure tier-specific local model tags and cloud credentials in the backend `.env` file.
