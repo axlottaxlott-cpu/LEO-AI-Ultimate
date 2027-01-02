@@ -7,10 +7,17 @@ call .venv\Scripts\activate.bat
 python -m pip install -r requirements.txt
 if errorlevel 1 goto failed
 if not exist .env copy .env.example .env
+findstr /R /C:"^LEO_API_KEY=." .env >nul
+if errorlevel 1 (
+  echo Set a long random LEO_API_KEY in backend\.env before starting the gateway.
+  echo Then run this file again.
+  pause
+  exit /b 1
+)
 echo.
-echo Leo gateway is available on this laptop's private network.
-echo Set LEO_API_KEY in backend\.env before connecting a phone.
-echo Keep Windows Firewall restricted to your Private network.
-python -m uvicorn app:app --host 0.0.0.0 --port 8000
+echo Leo gateway listens only on this laptop at http://127.0.0.1:8000.
+echo To use it from a phone, expose it through a trusted HTTPS tunnel.
+echo Keep the gateway key private.
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
 :failed
 pause
